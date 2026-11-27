@@ -15,7 +15,7 @@
     <themes mini="false">
         <theme name="Données de test" id="theme_test" collapsed="false">
            <layer id="permis_louer" name="Permis de louer" visible="true" queryable="true"
-    type="customlayer" url="apps/permis_louer/data/style_permis_louer.js" />
+    type="customlayer" url="apps/permis_louer/data/style_permis_louer.js" showintoc="false" />
         </theme>
     </themes>
 </config>
