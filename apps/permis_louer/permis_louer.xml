@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config>
-    <application title="Test mviewer Backendless" mouseposition="true" measuretools="true" />
+    <application title="Test mviewer Backendless" mouseposition="true" measuretools="true" help="apps/permis_louer/help.html" showhelp="true" />
     <extensions>
         <extension type="component" id="verif_ban" path="apps/permis_louer/addons" />
     </extensions>

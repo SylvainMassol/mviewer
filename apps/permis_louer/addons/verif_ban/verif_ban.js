@@ -1,5 +1,5 @@
 const verifBan = (function () {
-  let _layerId = "ma_couche";
+  let _layerId = "permis_louer";
   let _codeInsee = "81004";
   let _docsBasePath = "apps/permis_louer/docs/";
   let _markerLayer = null;
@@ -11,14 +11,14 @@ const verifBan = (function () {
     const container = document.createElement("div");
     container.id = "verif-ban-box";
     container.style.cssText =
-      "position: fixed; top: 75px; left: 50%; transform: translateX(-50%); z-index: 9999;" +
+      "position: fixed; top: 75px; left: 50%; transform: translateX(-50%); z-index: 500;" +
       "background: #fff; padding: 12px 14px; border-radius: 6px;" +
       "box-shadow: 0 2px 12px rgba(0,0,0,0.25); width: 340px;" +
       "font-family: sans-serif; font-size: 13px; border: 1px solid #ddd;";
 
     container.innerHTML =
       '<div style="font-weight:bold; margin-bottom:6px; color:#2c3e50;">' +
-      "Verifier une adresse (Permis de louer)" +
+      "Vérifier une adresse (Permis de louer)" +
       "</div>" +
       '<input type="text" id="verif-ban-input" placeholder="Ex: 12 rue..." ' +
       'style="width:100%; padding:7px 9px; border:1px solid #ccc; border-radius:4px; box-sizing:border-box;" />' +
@@ -27,7 +27,7 @@ const verifBan = (function () {
       "</ul>" +
       '<div id="verif-ban-result" style="margin-top:8px; display:none; padding:9px; border-radius:4px; line-height:1.4;"></div>';
 
-    document.body.appendChild(container);
+    document.getElementById("page-content-wrapper").appendChild(container);
 
     _markerLayer = new ol.layer.Vector({
       source: new ol.source.Vector(),
@@ -104,11 +104,6 @@ const verifBan = (function () {
   }
 
   function _checkPointInPolygons(banFeature) {
-    if (typeof turf === "undefined") {
-      _showResult("warning", "Bibliotheque Turf.js non chargee dans index.html.");
-      return;
-    }
-
     const lon = banFeature.geometry.coordinates[0];
     const lat = banFeature.geometry.coordinates[1];
     const ptTurf = turf.point([lon, lat]);
@@ -128,7 +123,7 @@ const verifBan = (function () {
 
     const olFeatures = targetLayerObj.layer.getSource().getFeatures();
     if (olFeatures.length === 0) {
-      _showResult("warning", "Le perimetre n'est pas encore charge.");
+      _showResult("warning", "Le périmètre n'est pas encore chargé.");
       return;
     }
 
@@ -138,17 +133,12 @@ const verifBan = (function () {
       featureProjection: mapProj,
     });
 
-    let matchedFeature = null;
-    for (let i = 0; i < geojsonPolygons.features.length; i++) {
-      const poly = geojsonPolygons.features[i];
-      if (
+    const matchedFeature = geojsonPolygons.features.find(function (poly) {
+      return (
         (poly.geometry.type === "Polygon" || poly.geometry.type === "MultiPolygon") &&
         turf.booleanPointInPolygon(ptTurf, poly)
-      ) {
-        matchedFeature = poly;
-        break;
-      }
-    }
+      );
+    });
 
     if (matchedFeature) {
       const props = matchedFeature.properties || {};
@@ -159,11 +149,11 @@ const verifBan = (function () {
         linksHtml += '<div style="margin-top:6px; padding-top:6px; border-top:1px solid #b1dfbb; font-size:12px;">';
         if (props.deliberation) {
           linksHtml +=
-            '<div><a href="' + _docsBasePath + props.deliberation + '" target="_blank" style="color:#155724; text-decoration:underline;">Consulter la deliberation (PDF)</a></div>';
+            '<div><a href="' + _docsBasePath + props.deliberation + '" target="_blank" style="color:#155724; text-decoration:underline;">Consulter la délibération (PDF)</a></div>';
         }
         if (props.annexe) {
           linksHtml +=
-            '<div style="margin-top:3px;"><a href="' + _docsBasePath + props.annexe + '" target="_blank" style="color:#155724; text-decoration:underline;">Consulter l\'annexe du perimetre (PDF)</a></div>';
+            '<div style="margin-top:3px;"><a href="' + _docsBasePath + props.annexe + '" target="_blank" style="color:#155724; text-decoration:underline;">Consulter l\'annexe du périmètre (PDF)</a></div>';
         }
         linksHtml += "</div>";
       }
@@ -171,63 +161,49 @@ const verifBan = (function () {
       _showResult(
         "oui",
         "<strong>OUI</strong> - Cette adresse est soumise au permis de louer." +
-          (dateMaj ? '<div style="font-size:11px; margin-top:3px;">Perimetre en vigueur (MAJ : ' + dateMaj + ")</div>" : "") +
+          (dateMaj ? '<div style="font-size:11px; margin-top:3px;">Périmètre en vigueur (MAJ : ' + dateMaj + ")</div>" : "") +
           linksHtml
       );
     } else {
-      _showResult("non", "<strong>NON</strong> - Cette adresse n'est pas situee dans le perimetre du permis de louer.");
+      _showResult("non", "<strong>NON</strong> - Cette adresse n'est pas située dans le périmètre du permis de louer.");
     }
   }
 
   function _showResult(status, htmlMessage) {
     const box = document.getElementById("verif-ban-result");
+    const styles = {
+      oui: { bg: "#d4edda", color: "#155724", border: "#c3e6cb" },
+      non: { bg: "#f8d7da", color: "#721c24", border: "#f5c6cb" },
+      warning: { bg: "#fff3cd", color: "#856404", border: "#ffeeba" },
+    };
+    const s = styles[status] || styles.warning;
     box.style.display = "block";
-    if (status === "oui") {
-      box.style.background = "#d4edda";
-      box.style.color = "#155724";
-      box.style.border = "1px solid #c3e6cb";
-    } else if (status === "non") {
-      box.style.background = "#f8d7da";
-      box.style.color = "#721c24";
-      box.style.border = "1px solid #f5c6cb";
-    } else {
-      box.style.background = "#fff3cd";
-      box.style.color = "#856404";
-      box.style.border = "1px solid #ffeeba";
-    }
+    box.style.background = s.bg;
+    box.style.color = s.color;
+    box.style.border = "1px solid " + s.border;
     box.innerHTML = htmlMessage;
   }
 
-  function _loadTurfAndInit() {
-    if (typeof turf !== "undefined") {
-      _initUI();
+  function _bootstrap() {
+    const cfg = mviewer.customComponents?.["verif_ban"]?.config?.options;
+    if (cfg) {
+      if (cfg.targetLayerId) _layerId = cfg.targetLayerId;
+      if (cfg.codeInsee !== undefined) _codeInsee = cfg.codeInsee;
+      if (cfg.docsBasePath) _docsBasePath = cfg.docsBasePath;
+    }
+
+    if (!mviewer?.getMap?.()) {
+      setTimeout(_bootstrap, 200);
       return;
     }
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js";
-    script.onload = function () {
+
+    if (typeof turf !== "undefined") {
       _initUI();
-    };
-    script.onerror = function () {
-      console.error("Erreur lors du chargement de Turf.js");
-    };
-    document.head.appendChild(script);
-  }
-
-  function _bootstrap() {
-    const cfg =
-      mviewer.customComponents &&
-      mviewer.customComponents["verif_ban"] &&
-      mviewer.customComponents["verif_ban"].config &&
-      mviewer.customComponents["verif_ban"].config.options;
-    if (cfg && cfg.targetLayerId) _layerId = cfg.targetLayerId;
-    if (cfg && cfg.codeInsee !== undefined) _codeInsee = cfg.codeInsee;
-    if (cfg && cfg.docsBasePath) _docsBasePath = cfg.docsBasePath;
-
-    if (typeof mviewer !== "undefined" && mviewer.getMap && mviewer.getMap()) {
-      _loadTurfAndInit();
     } else {
-      setTimeout(_bootstrap, 200);
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js";
+      script.onload = _initUI;
+      document.head.appendChild(script);
     }
   }
 
