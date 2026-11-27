@@ -2,6 +2,7 @@ dist/*
 node*
 panels/*
 apps/*
+!apps/permis_louer/
 node*
 package-*
 *.tmp*

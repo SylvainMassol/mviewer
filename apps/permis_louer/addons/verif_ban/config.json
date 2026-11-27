@@ -1,0 +1,10 @@
+{
+  "js": ["verif_ban.js"],
+  "css": [],
+  "html": "",
+  "target": "page-content-wrapper",
+  "options": {
+    "targetLayerId": "permis_louer",
+    "codeInsee": "81004"
+  }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <application title="Test mviewer Backendless" mouseposition="true" measuretools="true" />
+    <extensions>
+        <extension type="component" id="verif_ban" path="apps/permis_louer/addons" />
+    </extensions>
+    <!-- Passage en EPSG:3857 et coordonnées centrées sur Albi -->
+    <mapoptions maxzoom="19" projection="EPSG:3857" center="238900,5453400" zoom="13" />
+    <baselayers style="default">
+        <baselayer id="ign_plan" label="Plan IGN" title="Géoplateforme IGN" thumbgallery="img/basemap/plan_ign.png"
+            type="WMTS" url="https://data.geopf.fr/wmts" layers="GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2"
+            format="image/png" visible="true" fromcapacity="false" attribution="IGN" style="normal"
+            matrixset="PM" maxzoom="19" />
+    </baselayers>
+    <themes mini="false">
+        <theme name="Données de test" id="theme_test" collapsed="false">
+            <layer id="permis_louer" name="Permis de louer" visible="true" queryable="true"
+                type="geojson" url="apps/permis_louer/data/permis_louer.geojson"
+                style="apps/permis_louer/data/style_permis_louer.js" />
+        </theme>
+    </themes>
+</config>
