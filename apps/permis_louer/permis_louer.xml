@@ -17,5 +17,10 @@
            <layer id="permis_louer" name="Permis de louer" visible="true" queryable="true"
     type="customlayer" url="apps/permis_louer/data/style_permis_louer.js" showintoc="false" />
         </theme>
+        <theme name="Test zone" id="test_urba" collapsed="false">
+            <layer id="zone_urba_agglo" name="Zonage urbanisme" visible="false" queryable="true"
+    type="customlayer" opacity="0.8" url="apps/permis_louer/data/style_zone_urba.js" />
+        </theme>
+        
     </themes>
 </config>
