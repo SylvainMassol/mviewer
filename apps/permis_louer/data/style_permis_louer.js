@@ -1,19 +1,26 @@
 {
-  const stylePolygonSimple = new ol.style.Style({
-    // Remplissage intérieur (format RGBA : Rouge, Vert, Bleu, Opacité de 0 à 1)
-    fill: new ol.style.Fill({
-      color: "rgba(41, 128, 185, 0.25)",
+  const stylesPermisLouer = [
+    // 1. Halo blanc extérieur pour détacher nettement la limite du fond de carte
+    new ol.style.Style({
+      stroke: new ol.style.Stroke({
+        color: "rgba(255, 255, 255, 0.9)",
+        width: 6,
+      }),
     }),
-    // Bordure du polygone
-    stroke: new ol.style.Stroke({
-      color: "#2980b9",
-      width: 2,
-      // lineDash: [6, 4], // Décommenter pour un contour en pointillés
+    // 2. Contour rouge brique vif + remplissage léger pour garder les rues lisibles
+    new ol.style.Style({
+      fill: new ol.style.Fill({
+        color: "rgba(211, 47, 47, 0.18)",
+      }),
+      stroke: new ol.style.Stroke({
+        color: "#d32f2f",
+        width: 3,
+      }),
     }),
-  });
+  ];
 
-  // Exposition obligatoire du style pour mviewer (le nom correspond à l'id de la couche ou du fichier)
-  new CustomStyle("style_test", function (feature, resolution) {
-    return [stylePolygonSimple];
+  // Le nom doit correspondre exactement au nom du fichier sans .js ("style_permis_louer")
+  new CustomStyle("style_permis_louer", function (feature, resolution) {
+    return stylesPermisLouer;
   });
 }
