@@ -1,16 +1,16 @@
 {
   const stylesPermisLouer = [
-    // 1. Halo blanc extérieur pour détacher nettement la limite du fond de carte
+    // Halo blanc extérieur
     new ol.style.Style({
       stroke: new ol.style.Stroke({
         color: "rgba(255, 255, 255, 0.9)",
         width: 6,
       }),
     }),
-    // 2. Contour rouge brique vif + remplissage léger pour garder les rues lisibles
+    // Contour rouge vif + remplissage translucide
     new ol.style.Style({
       fill: new ol.style.Fill({
-        color: "rgba(211, 47, 47, 0.18)",
+        color: "rgba(211, 47, 47, 0.22)",
       }),
       stroke: new ol.style.Stroke({
         color: "#d32f2f",
@@ -19,8 +19,13 @@
     }),
   ];
 
-  // Le nom doit correspondre exactement au nom du fichier sans .js ("style_permis_louer")
-  new CustomStyle("style_permis_louer", function (feature, resolution) {
-    return stylesPermisLouer;
+  const layer = new ol.layer.Vector({
+    source: new ol.source.Vector({
+      url: "apps/permis_louer/data/permis_louer.geojson",
+      format: new ol.format.GeoJSON(),
+    }),
+    style: stylesPermisLouer,
   });
+
+  new CustomLayer("permis_louer", layer);
 }
