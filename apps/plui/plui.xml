@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <application title="Test mviewer Plui" mouseposition="true" measuretools="true" help="apps/plui/help.html" showhelp="true" />
+    <extensions>
+        <extension type="javascript" src="apps/plui/addons/gpu-parcelle/gpu-parcelle.js" />
+    </extensions>
+    <mapoptions maxzoom="20" projection="EPSG:3857" center="238900,5453400" zoom="15" />
+    <baselayers style="default">
+        <baselayer id="ortho_ign" label="Photographie aérienne (IGN)" title="Géoplateforme IGN - Orthophotographie"
+            thumbgallery="img/basemap/ortho.jpg" type="WMTS" url="https://data.geopf.fr/wmts"
+            layers="ORTHOIMAGERY.ORTHOPHOTOS" format="image/jpeg" visible="true" fromcapacity="false"
+            attribution="IGN" style="normal" matrixset="PM" maxzoom="20" />
+        <baselayer id="ign_plan" label="Plan IGN" title="Géoplateforme IGN" thumbgallery="img/basemap/plan_ign.png"
+            type="WMTS" url="https://data.geopf.fr/wmts" layers="GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2"
+            format="image/png" visible="false" fromcapacity="false" attribution="IGN" style="normal"
+            matrixset="PM" maxzoom="19" />
+    </baselayers>
+    <themes mini="false">
+        <theme name="Cadastre" collapsed="false" id="theme_cadastre_ign" icon="fas fa-city">
+            <layer id="cadastre_etalab"
+                   name="Parcelles et bâti (Etalab)"
+                   visible="true"
+                   queryable="false"
+                   type="customlayer"
+                   opacity="0.95"
+                   url="apps/plui/data/cadastre_etalab.js" />
+        </theme>
+        <theme name="Zone urba" collapsed="false" id="theme_urba" icon="fas fa-map">
+            <layer id="zone_urba_agglo"
+                   name="Zonage urbanisme"
+                   visible="true"
+                   queryable="false"
+                   type="customlayer"
+                   opacity="0.7"
+                   url="apps/permis_louer/data/style_zone_urba.js" />
+        </theme>
+    </themes>
+</config>

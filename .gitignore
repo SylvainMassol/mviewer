@@ -3,6 +3,7 @@ node*
 panels/*
 apps/*
 !apps/permis_louer/
+!apps/plui/
 node*
 package-*
 *.tmp*

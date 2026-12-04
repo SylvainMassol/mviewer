@@ -1,0 +1,242 @@
+<div id="gpu-addon-root">
+  <style>
+    .gpu-hidden {
+      display: none !important;
+    }
+
+    /* 1. BANDEAU SUPÉRIEUR UNIQUE (Tout en haut, centré sur la carte) */
+    #gpu-top-wrapper {
+      position: fixed !important;
+      top: 52px !important;
+      left: calc(50% + 125px) !important;
+      transform: translateX(-50%) !important;
+      z-index: 9999 !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      background-color: #ffffff !important;
+      border: 1px solid rgba(0, 0, 0, 0.25) !important;
+      border-top: none !important;
+      border-radius: 0 0 6px 6px !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25) !important;
+      width: auto !important;
+      height: 38px !important;
+    }
+
+    /* Bouton principal soudé à gauche du bandeau */
+    #btn-gpu-toggle-panel {
+      position: static !important;
+      top: auto !important;
+      right: auto !important;
+      left: auto !important;
+      transform: none !important;
+      margin: 0 !important;
+      height: 38px !important;
+      width: auto !important;
+      padding: 0 14px !important;
+      background-color: #2c3e50 !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 0 0 6px 6px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 7px !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      white-space: nowrap !important;
+    }
+
+    #btn-gpu-toggle-panel.active {
+      border-radius: 0 0 0 6px !important;
+      background-color: #1a252f !important;
+    }
+
+    #btn-gpu-toggle-panel:hover {
+      background-color: #1a252f !important;
+    }
+
+    /* Barre horizontale de recherche soudée à droite du bouton */
+    #gpu-search-bar {
+      position: static !important;
+      top: auto !important;
+      right: auto !important;
+      left: auto !important;
+      transform: none !important;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 6px;
+      height: 38px;
+      background-color: #ffffff;
+      border-radius: 0 0 6px 0;
+    }
+
+    #gpu-search-bar input {
+      height: 28px;
+      font-size: 12px;
+      padding: 2px 8px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+
+    #gpu-insee { width: 95px; }
+    #gpu-section { width: 58px; text-transform: uppercase; }
+    #gpu-numero { width: 68px; }
+
+    .gpu-bar-btn {
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .gpu-bar-separator {
+      width: 1px;
+      height: 22px;
+      background-color: #ddd;
+      margin: 0 4px;
+    }
+
+    /* 2. PANNEAU DES RÉSULTATS ÉLARGI (780px) */
+    #gpu-results-drawer {
+      position: fixed !important;
+      top: 98px !important;
+      left: calc(50% + 125px) !important;
+      transform: translateX(-50%) !important;
+      width: 780px;
+      max-width: calc(100vw - 290px);
+      max-height: calc(100vh - 120px);
+      z-index: 9998 !important;
+      background-color: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      border-radius: 6px;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .gpu-drawer-header {
+      background-color: #2c3e50;
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Bouton de fermeture en haut à droite */
+    #btn-gpu-close-drawer {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      opacity: 1;
+    }
+
+    #btn-gpu-close-drawer:hover {
+      background: #e74c3c;
+      border-color: #e74c3c;
+    }
+
+    .gpu-drawer-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Grille à 2 colonnes pour les résultats */
+    #gpu-results .list-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    #gpu-results .list-group-item {
+      margin-bottom: 0;
+      border-radius: 4px;
+      border: 1px solid #e0e0e0;
+    }
+
+    /* Adaptation sur petits écrans */
+    @media (max-width: 991px) {
+      #gpu-top-wrapper,
+      #gpu-results-drawer {
+        left: 50% !important;
+      }
+      #gpu-top-wrapper {
+        flex-wrap: wrap;
+        height: auto !important;
+        max-width: calc(100vw - 20px);
+      }
+      #gpu-results-drawer {
+        top: 140px !important;
+        width: calc(100vw - 30px);
+        max-width: 780px;
+      }
+      #gpu-results .list-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- BANDEAU SUPÉRIEUR COMPACT (Bouton + Barre de recherche sur la même ligne) -->
+  <div id="gpu-top-wrapper">
+    <button type="button" id="btn-gpu-toggle-panel" title="Ouvrir / Fermer la recherche urbanisme (GPU)">
+      <i class="fa fa-building"></i> <span>GPU</span>
+    </button>
+
+    <div id="gpu-search-bar" class="gpu-hidden">
+      <button type="button" id="btn-gpu-select-map" class="btn btn-primary btn-xs gpu-bar-btn" title="Cliquer une parcelle sur la carte">
+        <i class="fa fa-mouse-pointer"></i> Carte
+      </button>
+
+      <div class="gpu-bar-separator"></div>
+
+      <input type="text" id="gpu-insee" placeholder="INSEE (81004)" maxlength="5" title="Code INSEE">
+      <input type="text" id="gpu-section" placeholder="Sec" maxlength="2" title="Section (ex: AB)">
+      <input type="text" id="gpu-numero" placeholder="N°" maxlength="4" title="Numéro (ex: 0123)">
+
+      <button type="button" id="btn-gpu-search-ref" class="btn btn-default btn-xs gpu-bar-btn" title="Rechercher cette parcelle">
+        <i class="fa fa-search"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- VOLET RÉSULTATS ÉLARGI -->
+  <div id="gpu-results-drawer" class="gpu-hidden">
+    <div class="gpu-drawer-header">
+      <span><i class="fa fa-list-alt"></i> Contraintes d'Urbanisme (GPU)</span>
+      <button type="button" id="btn-gpu-close-drawer" title="Fermer les résultats">
+        &times;
+      </button>
+    </div>
+
+    <div class="gpu-drawer-body">
+      <div id="gpu-loader" class="gpu-hidden" style="text-align:center; padding: 15px;">
+        <i class="fa fa-spinner fa-spin fa-2x text-primary"></i>
+        <p style="font-size:12px; margin-top:6px; margin-bottom:0;">Interrogation Cadastre & GPU...</p>
+      </div>
+
+      <div id="gpu-error" class="alert alert-danger gpu-hidden" style="font-size:12px; padding:8px; margin-bottom:0;"></div>
+
+      <div id="gpu-results"></div>
+    </div>
+  </div>
+</div>
